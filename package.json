@@ -1,0 +1,35 @@
+{
+  "name": "iina-ps5",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IINA plugin.",
+  "license": "ISC",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm clean && pnpm --filter @ps5/contracts typecheck && pnpm --filter @ps5/ui build && pnpm --filter @ps5/plugin build && pnpm package:validate",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm format:check && pnpm build",
+    "clean": "rimraf dist packages/*/dist coverage .artifacts",
+    "dev": "pnpm --filter @ps5/ui dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "iina:link": "pnpm build && iina-plugin link .",
+    "iina:unlink": "iina-plugin unlink .",
+    "lint": "eslint .",
+    "package:validate": "node scripts/validate-package.mjs",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.4",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0"
+  }
+}

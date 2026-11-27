@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>PS5 Preferences</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+        font-size: 13px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        padding: 16px;
+        margin: 0;
+      }
+
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h2 {
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .pref-section {
+        margin-bottom: 18px;
+      }
+
+      .pref-help {
+        margin-bottom: 9px;
+        font-size: 11px;
+        line-height: 1.4;
+        opacity: 0.58;
+      }
+
+      input[type='text'] {
+        width: 100%;
+        min-height: 26px;
+        font: inherit;
+      }
+
+      .pref-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pref-checkbox input {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="pref-section">
+      <label class="pref-checkbox">
+        <input type="checkbox" data-type="bool" data-pref-key="auto_start" />
+        Start the PS5 receiver when IINA starts
+      </label>
+    </section>
+
+    <section class="pref-section">
+      <h2>RTMP port</h2>
+      <p class="pref-help">The port that receives the PS5 broadcast. The default is 1935.</p>
+      <input
+        type="text"
+        inputmode="numeric"
+        data-pref-key="rtmp_port"
+        aria-label="RTMP port"
+        placeholder="1935"
+      />
+    </section>
+
+    <section class="pref-section">
+      <h2>Mac IP address</h2>
+      <p class="pref-help">
+        Optional. Leave blank to detect the address of this Mac on your network. Enter an IPv4
+        address when the detection picks the wrong network.
+      </p>
+      <input
+        type="text"
+        data-pref-key="mac_ip"
+        aria-label="Mac IP address"
+        placeholder="192.168.1.20"
+      />
+    </section>
+
+    <section class="pref-section">
+      <h2>DNS redirect</h2>
+      <p class="pref-help">
+        Start a DNS server that points the Twitch ingest hosts at this Mac. The PS5 must use this
+        Mac as its Primary DNS. macOS asks for an administrator password each time the receiver
+        starts.
+      </p>
+      <label class="pref-checkbox">
+        <input type="checkbox" data-type="bool" data-pref-key="dns_redirect" />
+        Redirect Twitch hosts to this Mac
+      </label>
+    </section>
+
+    <section class="pref-section">
+      <h2>Upstream DNS servers</h2>
+      <p class="pref-help">
+        Comma-separated IPv4 addresses that answer every other lookup of the PS5.
+      </p>
+      <input
+        type="text"
+        data-pref-key="upstream_dns"
+        aria-label="Upstream DNS servers"
+        placeholder="1.1.1.1,8.8.8.8"
+      />
+    </section>
+
+    <section class="pref-section">
+      <h2>Twitch hosts</h2>
+      <p class="pref-help">
+        Comma-separated host names to redirect. Do not add ingest.twitch.tv, because the PS5 checks
+        its certificate.
+      </p>
+      <input
+        type="text"
+        data-pref-key="twitch_hosts"
+        aria-label="Twitch hosts"
+        placeholder="contribute.live-video.net,global-contribute.live-video.net,live.twitch.tv"
+      />
+    </section>
+
+    <section class="pref-section">
+      <h2>Window title</h2>
+      <p class="pref-help">
+        The stream window shows this title, so the stream key in the address stays hidden.
+      </p>
+      <input type="text" data-pref-key="media_title" aria-label="Window title" placeholder="PS5" />
+    </section>
+
+    <section class="pref-section">
+      <h2>Low latency</h2>
+      <p class="pref-help">Use the mpv low-latency profile and no cache for the stream window.</p>
+      <label class="pref-checkbox">
+        <input type="checkbox" data-type="bool" data-pref-key="low_latency" />
+        Use low-latency playback
+      </label>
+    </section>
+
+    <section class="pref-section">
+      <h2>Recording</h2>
+      <p class="pref-help">
+        Save each broadcast as an MP4 file. A recording uses about 3 GB for each hour.
+      </p>
+      <label class="pref-checkbox">
+        <input type="checkbox" data-type="bool" data-pref-key="record_enabled" />
+        Record PS5 broadcasts
+      </label>
+    </section>
+
+    <section class="pref-section">
+      <h2>Recording folder</h2>
+      <p class="pref-help">
+        The folder for the MP4 files. Use an absolute path, or a path that starts with ~/. The
+        plugin makes the folder when it does not exist.
+      </p>
+      <input
+        type="text"
+        data-pref-key="record_dir"
+        aria-label="Recording folder"
+        placeholder="~/Movies/PS5"
+      />
+    </section>
+
+    <section class="pref-section">
+      <h2>ffmpeg path</h2>
+      <p class="pref-help">
+        The plugin uses ffmpeg to copy each recording into an MP4 file. It does not re-encode the
+        video. ffmpeg-full and plain ffmpeg both work.
+      </p>
+      <input
+        type="text"
+        data-pref-key="ffmpeg_path"
+        aria-label="ffmpeg path"
+        placeholder="/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+      />
+    </section>
+  </body>
+</html>

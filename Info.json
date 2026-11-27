@@ -1,0 +1,32 @@
+{
+  "name": "PS5",
+  "identifier": "com.ps5.iina-plugin",
+  "version": "0.1.0",
+  "description": "IINA plugin.",
+  "author": {
+    "name": "Daniel Ifechukwude Chinye",
+    "email": "chinyedaniel@gmail.com"
+  },
+  "ghVersion": 3,
+  "ghRepo": "5thDimensionalVader/iina-ps5",
+  "entry": "dist/index.js",
+  "globalEntry": "dist/global.js",
+  "permissions": ["show-osd", "show-alert", "file-system"],
+  "sidebarTab": {
+    "name": "PS5"
+  },
+  "preferencesPage": "pref.html",
+  "preferenceDefaults": {
+    "auto_start": false,
+    "rtmp_port": "1935",
+    "mac_ip": "",
+    "dns_redirect": true,
+    "upstream_dns": "1.1.1.1,8.8.8.8",
+    "twitch_hosts": "contribute.live-video.net,global-contribute.live-video.net,live.twitch.tv",
+    "media_title": "PS5",
+    "low_latency": true,
+    "record_enabled": false,
+    "record_dir": "~/Movies/PS5",
+    "ffmpeg_path": "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+  }
+}

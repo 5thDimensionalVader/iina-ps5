@@ -1,0 +1,37 @@
+:root {
+  color: #f5f4ef;
+  background: #000;
+  color-scheme: dark;
+  font-family: 'Avenir Next', Avenir, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ps5-document,
+.ps5-document body,
+.ps5-document #root {
+  min-height: 100%;
+  margin: 0;
+  background: #000;
+}
+
+button {
+  font: inherit;
+}
+
+.ps5-shell {
+  padding: 20px;
+}
+
+.ps5-shell h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.ps5-shell p {
+  margin: 0 0 16px;
+  color: rgba(245, 244, 239, 0.62);
+}
