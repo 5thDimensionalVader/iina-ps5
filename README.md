@@ -20,7 +20,8 @@ Watch and record your PS5 broadcasts in IINA, on your own Mac.
 
 This uses the method from
 [Hijacking the PS5's RTMP Stream](https://yashgarg.dev/posts/hijacking-ps5-rtmp-stream/) by Yash
-Garg.
+Garg. The idea was first demoed in
+[ephraimduncan/ps5-discord](https://github.com/ephraimduncan/ps5-discord).
 
 ## Requirements
 
